@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNA Memory Game!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', 'Arial', sans-serif;
+            background: hsla(39, 82%, 39%, 0.993);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            background: #411b1b;
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 0 #b3681865;
+            border: 5px solid #8f1919;
+        }
+
+        h1 {
+            color: #dde00e;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: #FFA07A;
+            color: #fbff00;
+            padding: 12px 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 0 #b94315;
+            border: 4px solid #bb0808;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: transparent;
+            aspect-ratio: 1;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .card:hover {
+            transform: scale(1.08);
+        }
+
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card.flipped:hover {
+            transform: rotateY(180deg) scale(1.08);
+        }
+
+        .card.matched {
+            pointer-events: none;
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-front {
+            background: #af2626b2;
+            color: #69c1fc;
+            font-size: 3.5em;
+            box-shadow: 0 6px 0 #9b2121;
+            border: 5px solid #23b311;
+        }
+
+        .card-back {
+            background: #ffffff;
+            transform: rotateY(180deg);
+            overflow: hidden;
+            box-shadow: 0 6px 0 #5e0e0e;
+            border: 5px solid #17ad51;
+        }
+
+        .card-back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .controls {
+            text-align: center;
+        }
+
+        .btn {
+            background: #98D8C8;
+            color: #fff;
+            border: 5px solid #fff;
+            padding: 15px 40px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #7ab8a8;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #7ab8a8;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #7ab8a8;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 0 #d4a574;
+            border: 6px solid #FF6B9D;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .modal-content h2 {
+            color: #FF6B9D;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #FFA07A;
+            font-size: 1.4em;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .game-board {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-board {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .card-front {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-star"></i> DNA Match Game! <i class="fas fa-star"></i></h1>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-label">Moves</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Time</div>
+                    <div class="stat-value" id="time">0:00</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Matches</div>
+                    <div class="stat-value" id="matches">0/8</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <div class="controls">
+            <button class="btn" onclick="newGame()">
+                <i class="fas fa-redo"></i> New Game
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="winModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-trophy"></i> You Win! <i class="fas fa-trophy"></i></h2>
+            <p>Moves: <span id="finalMoves"></span><br>Time: <span id="finalTime"></span></p>
+            <button class="btn" onclick="newGame()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+
+        var images = [
+            'https://media.istockphoto.com/id/1223360911/vector/cartoon-dna-genome-molecule-icon-genetic-symbol-chromosome-sign.jpg?s=612x612&w=0&k=20&c=-C-hVicFdpmuAzQCoKsDpznK09H667HthNaDdM7C44Q=',
+            'https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/824710886_3758077347679666_6331838262723404275_n.jpg?stp=c0.6.799.799a_dst-jpg_tt6&cstp=mx799x799&ctp=s565x565&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE7y6CDK3mThv7y3tdkotTp77noLMS5QmrvuegsxLlCagkAM80YVHpsKLh-CtD51Ad8FElpbx3RD4T9zSJTrkuS&_nc_ohc=bLz5D24qUNUQ7kNvwG7dlSn&_nc_oc=Adovg0HCGYR8u-2zGLGsNNfhtt274Ci9wtgTagjrapLQIMicNcyWSI_q6VFSkOZfX1U&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=8IpjW0uXa0HmrkNSccd_LA&_nc_ss=723a8&oh=00_AQXm_5_eeGMAmc3Q9JvgG0UqXrmSAE32zkaKLd9ZSIbH3w&oe=6B1B0324',
+            'https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/717341371_3635622706591798_6042116458680989656_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFZAG5RBuSi-X9HJdw5_sOdVxG9KcWaMyZXEb0pxZozJiwixAkKQ4Hbl-zCwi12plNeVEIMBVBSoIQT_RjNI0AH&_nc_ohc=rvI9rwNIbmAQ7kNvwHDd2GC&_nc_oc=AdqW1xJ_50SAATspDOHoz-05FcllEjNd-HbhWpVMCkiyyO4C78-TC8zixJE-G9zTKAM&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=5h_h75Bxl5bq3VtFyI7Uzg&_nc_ss=723a8&oh=00_AQUUybUCEvvoTRJfYEsxtV_wbjsq8t1ColA9eT4b3WZmeA&oe=6B1AFC0A',
+            'https://scontent.fcrk1-5.fna.fbcdn.net/v/t1.6435-9/102891950_1702064559947632_5617459472939471564_n.jpg?stp=dst-jpg_tt6&cstp=mx640x640&ctp=p526x296&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGphsDtPZ1ZU3G6gsJorWP_2zNRATPkVvzbM1EBM-RW_AKc6R9OpBBMW31QNmrJKNEHW5NHaGmvRws3pWd3bHb8&_nc_ohc=W7iWMu0yLP4Q7kNvwH2-ZQX&_nc_oc=Adq-33UfqPSd3tp88kmqBR8MpuFbCFtHqhhoIh2CWltD_uRqe6T-7QVamT2pbiPPZ0g&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=lkZhf4JYn2Hxm1KLVcz17A&_nc_ss=723a8&oh=00_AQXMoSEj6g_F_wpNqL829sZIlD2isI7b3Vok5WTE8N_Ozg&oe=6B3CA14F',
+            'https://scontent.fbag4-1.fna.fbcdn.net/v/t1.6435-9/95248766_1666915970129158_2066673374469292032_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=p526x296&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHS4aggxZe359otM96gNv_RX4y-p98LD2dfjL6n3wsPZ5SBCud5ensBVqy9cOpfN14AXcEZdL898sQJX-0VlWVA&_nc_ohc=wcGdhIePr2wQ7kNvwG-4gSf&_nc_oc=AdqPicbX0HNf_2fXp-U-qPjA4zrlkOqMdgv2iTordlBFcqO269F7K0tBG28ptOGPqD4&_nc_zt=23&_nc_ht=scontent.fbag4-1.fna&_nc_gid=Nvp6uRCCYWbaIjLe7kqyZQ&_nc_ss=723a8&oh=00_AQUw0HMO3mJkT7QujDwT_qnyZEGjq2P6ug24mkDyrUC1wg&oe=6B3C98A0',
+            'https://scontent.fbag5-1.fna.fbcdn.net/v/t39.30808-6/926156190_29510597738534827_8525267641755811830_n.avif?stp=dst-jpg_tt6&cstp=mx960x720&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGCgmJZ3BCNVN9A54x1AOd_pd88XFta4T2l3zxcW1rhPShj-vhvAtB4h-X3COHk18ZZ5WYakrM3QucOy3PvLVEL&_nc_ohc=qpzcTp3qQQEQ7kNvwEDMKMK&_nc_oc=Adq0Wtt5GTERIrcgcZybNhOisw2DRQgQcVDJEkqGTv0eSRYC7nwTFtA4w23koH2a3Lw&_nc_zt=23&_nc_ht=scontent.fbag5-1.fna&_nc_gid=NfUg1XtVr4iagg-E-ulDKQ&_nc_ss=723a8&oh=00_AQVJ5wiEt2jrorJpTGXZTCjatQMYMtN_Gvj4ogzlLRSQZA&oe=6B1AFE18',
+            'https://scontent.fcrk1-3.fna.fbcdn.net/v/t39.30808-6/912909942_3100069783496602_8356061535250846474_n.avif?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGcGhXE-Xw0I1iI88lWLbkuhIXuE44CmSqEhe4TjgKZKleDcFHlY61OmIn6hco1t3cdhwvUi7mz9bRTDLY4IFe3&_nc_ohc=DD8LTvzE46IQ7kNvwFv2d74&_nc_oc=AdoBvSTZdYQiux88VaieSM7X0a6STIkjdU4dpczRknPgYFwNK3-fkE6kKYfIOq4Hsxo&_nc_zt=23&_nc_ht=scontent.fcrk1-3.fna&_nc_gid=LquwGpa_FP0JCorgeYbaDw&_nc_ss=723a8&oh=00_AQXC31dsTA3RhZ7nLaF3UpvizYSkL9H8aIkhz_IWkIOU3A&oe=6B1B1C15',
+            'https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/502617176_3215110035309736_2657808741114522299_n.jpg?stp=dst-jpg_tt6&cstp=mx720x540&ctp=s720x540&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeE4wST_ij7hGbmcNI3GEOuojVBzk9mIR0CNUHOT2YhHQBAPisFiRp_UdI_Bx-Utit7XBCGiRZgu9fKJEg3k9IvZ&_nc_ohc=qTxCuHQ-4eoQ7kNvwGHUSxH&_nc_oc=Adr4nXEd5kkmpydvE1gJNEq5YmrVxA2FojFFr9y8st1vmIF_yzSTQEJZm-PXvuouRZQ&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=R8l_4-bB5Qo3xl7DaTFmdA&_nc_ss=723a8&oh=00_AQUwXfsYCBUomWvJsB4MmnTVla4POMQ6FHegqDcC8_1fBQ&oe=6B1B0F20'
+        ];
+
+        var firstCard = null;
+        var secondCard = null;
+        var canFlip = true;
+        var matches = 0;
+        var moves = 0;
+        var seconds = 0;
+        var timerRunning = false;
+        var timerInterval;
+
+        // Start the game
+        function startGame() {
+            var gameBoard = document.getElementById('gameBoard');
+            gameBoard.innerHTML = '';
+            
+            // Create pairs of cards
+            var cardImages = images.concat(images);
+            
+            // Shuffle cards
+            cardImages.sort(function() {
+                return Math.random() - 0.5;
+            });
+            
+            // Create card elements
+            for (var i = 0; i < cardImages.length; i++) {
+                var card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = '<div class="card-front"><i class="fas fa-dna"></i></div>' +
+                                '<div class="card-back"><img src="' + cardImages[i] + '"></div>';
+                card.onclick = flipCard;
+                card.dataset.image = cardImages[i];
+                gameBoard.appendChild(card);
+            }
+            
+            // Reset variables
+            firstCard = null;
+            secondCard = null;
+            canFlip = true;
+            matches = 0;
+            moves = 0;
+            seconds = 0;
+            timerRunning = false;
+            
+            updateStats();
+            clearInterval(timerInterval);
+        }
+
+        function flipCard() {
+            if (!canFlip) return;
+            if (this.classList.contains('flipped')) return;
+            if (this.classList.contains('matched')) return;
+            
+            // Start timer on first click
+            if (!timerRunning) {
+                startTimer();
+            }
+            
+            this.classList.add('flipped');
+            
+            if (firstCard == null) {
+                firstCard = this;
+            } else {
+                secondCard = this;
+                canFlip = false;
+                moves++;
+                updateStats();
+                checkMatch();
+            }
+        }
+
+        function checkMatch() {
+            var match = firstCard.dataset.image == secondCard.dataset.image;
+            
+            if (match) {
+                setTimeout(function() {
+                    firstCard.classList.add('matched');
+                    secondCard.classList.add('matched');
+                    matches++;
+                    updateStats();
+                    resetCards();
+                    
+                    if (matches == 8) {
+                        endGame();
+                    }
+                }, 500);
+            } else {
+                setTimeout(function() {
+                    firstCard.classList.remove('flipped');
+                    secondCard.classList.remove('flipped');
+                    resetCards();
+                }, 1000);
+            }
+        }
+
+        function resetCards() {
+            firstCard = null;
+            secondCard = null;
+            canFlip = true;
+        }
+
+        function startTimer() {
+            timerRunning = true;
+            timerInterval = setInterval(function() {
+                seconds++;
+                updateStats();
+            }, 1000);
+        }
+
+        function updateStats() {
+            document.getElementById('moves').textContent = moves;
+            document.getElementById('matches').textContent = matches + '/8';
+            
+            var mins = Math.floor(seconds / 60);
+            var secs = seconds % 60;
+            if (secs < 10) secs = '0' + secs;
+            document.getElementById('time').textContent = mins + ':' + secs;
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            document.getElementById('finalMoves').textContent = moves;
+            document.getElementById('finalTime').textContent = document.getElementById('time').textContent;
+            document.getElementById('winModal').classList.add('show');
+        }
+
+        function newGame() {
+            document.getElementById('winModal').classList.remove('show');
+            clearInterval(timerInterval);
+            startGame();
+        }
+
+        // Start the game when page loads
+        startGame();
+    </script>
+</body>
+</html>
