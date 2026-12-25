@@ -14,7 +14,7 @@
 
         body {
             font-family: 'Times New Roman', 'Arial', sans-serif;
-            background: hsla(39, 82%, 39%, 0.993);
+            background: hsla(0, 0%, 97%, 0.822);
             padding: 20px;
             min-height: 100vh;
         }
@@ -180,7 +180,7 @@
             padding: 40px;
             border-radius: 30px;
             text-align: center;
-            box-shadow: 0 10px 0 #d4a574;
+            box-shadow: 0 10px 0 #FF6B9D;
             border: 6px solid #FF6B9D;
             animation: bounce 0.5s;
         }
@@ -191,7 +191,7 @@
         }
 
         .modal-content h2 {
-            color: #FF6B9D;
+            color: #ffe033;
             font-size: 2.8em;
             margin-bottom: 20px;
         }
@@ -262,21 +262,21 @@
         <div class="modal-content">
             <h2><i class="fas fa-trophy"></i> You Win! <i class="fas fa-trophy"></i></h2>
             <p>Moves: <span id="finalMoves"></span><br>Time: <span id="finalTime"></span></p>
-            <button class="btn" onclick="newGame()">Play Again</button>
+            <button class="btn" onclick="newGame()">New Game</button>
         </div>
     </div>
 
     <script>
 
         var images = [
-            'https://media.istockphoto.com/id/1223360911/vector/cartoon-dna-genome-molecule-icon-genetic-symbol-chromosome-sign.jpg?s=612x612&w=0&k=20&c=-C-hVicFdpmuAzQCoKsDpznK09H667HthNaDdM7C44Q=',
-            'https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/824710886_3758077347679666_6331838262723404275_n.jpg?stp=c0.6.799.799a_dst-jpg_tt6&cstp=mx799x799&ctp=s565x565&_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeE7y6CDK3mThv7y3tdkotTp77noLMS5QmrvuegsxLlCagkAM80YVHpsKLh-CtD51Ad8FElpbx3RD4T9zSJTrkuS&_nc_ohc=bLz5D24qUNUQ7kNvwG7dlSn&_nc_oc=Adovg0HCGYR8u-2zGLGsNNfhtt274Ci9wtgTagjrapLQIMicNcyWSI_q6VFSkOZfX1U&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=8IpjW0uXa0HmrkNSccd_LA&_nc_ss=723a8&oh=00_AQXm_5_eeGMAmc3Q9JvgG0UqXrmSAE32zkaKLd9ZSIbH3w&oe=6B1B0324',
-            'https://scontent.fcrk1-2.fna.fbcdn.net/v/t39.30808-6/717341371_3635622706591798_6042116458680989656_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=s590x590&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFZAG5RBuSi-X9HJdw5_sOdVxG9KcWaMyZXEb0pxZozJiwixAkKQ4Hbl-zCwi12plNeVEIMBVBSoIQT_RjNI0AH&_nc_ohc=rvI9rwNIbmAQ7kNvwHDd2GC&_nc_oc=AdqW1xJ_50SAATspDOHoz-05FcllEjNd-HbhWpVMCkiyyO4C78-TC8zixJE-G9zTKAM&_nc_zt=23&_nc_ht=scontent.fcrk1-2.fna&_nc_gid=5h_h75Bxl5bq3VtFyI7Uzg&_nc_ss=723a8&oh=00_AQUUybUCEvvoTRJfYEsxtV_wbjsq8t1ColA9eT4b3WZmeA&oe=6B1AFC0A',
-            'https://scontent.fcrk1-5.fna.fbcdn.net/v/t1.6435-9/102891950_1702064559947632_5617459472939471564_n.jpg?stp=dst-jpg_tt6&cstp=mx640x640&ctp=p526x296&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeGphsDtPZ1ZU3G6gsJorWP_2zNRATPkVvzbM1EBM-RW_AKc6R9OpBBMW31QNmrJKNEHW5NHaGmvRws3pWd3bHb8&_nc_ohc=W7iWMu0yLP4Q7kNvwH2-ZQX&_nc_oc=Adq-33UfqPSd3tp88kmqBR8MpuFbCFtHqhhoIh2CWltD_uRqe6T-7QVamT2pbiPPZ0g&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=lkZhf4JYn2Hxm1KLVcz17A&_nc_ss=723a8&oh=00_AQXMoSEj6g_F_wpNqL829sZIlD2isI7b3Vok5WTE8N_Ozg&oe=6B3CA14F',
-            'https://scontent.fbag4-1.fna.fbcdn.net/v/t1.6435-9/95248766_1666915970129158_2066673374469292032_n.jpg?stp=dst-jpg_tt6&cstp=mx1536x2048&ctp=p526x296&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHS4aggxZe359otM96gNv_RX4y-p98LD2dfjL6n3wsPZ5SBCud5ensBVqy9cOpfN14AXcEZdL898sQJX-0VlWVA&_nc_ohc=wcGdhIePr2wQ7kNvwG-4gSf&_nc_oc=AdqPicbX0HNf_2fXp-U-qPjA4zrlkOqMdgv2iTordlBFcqO269F7K0tBG28ptOGPqD4&_nc_zt=23&_nc_ht=scontent.fbag4-1.fna&_nc_gid=Nvp6uRCCYWbaIjLe7kqyZQ&_nc_ss=723a8&oh=00_AQUw0HMO3mJkT7QujDwT_qnyZEGjq2P6ug24mkDyrUC1wg&oe=6B3C98A0',
-            'https://scontent.fbag5-1.fna.fbcdn.net/v/t39.30808-6/926156190_29510597738534827_8525267641755811830_n.avif?stp=dst-jpg_tt6&cstp=mx960x720&ctp=s590x590&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGCgmJZ3BCNVN9A54x1AOd_pd88XFta4T2l3zxcW1rhPShj-vhvAtB4h-X3COHk18ZZ5WYakrM3QucOy3PvLVEL&_nc_ohc=qpzcTp3qQQEQ7kNvwEDMKMK&_nc_oc=Adq0Wtt5GTERIrcgcZybNhOisw2DRQgQcVDJEkqGTv0eSRYC7nwTFtA4w23koH2a3Lw&_nc_zt=23&_nc_ht=scontent.fbag5-1.fna&_nc_gid=NfUg1XtVr4iagg-E-ulDKQ&_nc_ss=723a8&oh=00_AQVJ5wiEt2jrorJpTGXZTCjatQMYMtN_Gvj4ogzlLRSQZA&oe=6B1AFE18',
-            'https://scontent.fcrk1-3.fna.fbcdn.net/v/t39.30808-6/912909942_3100069783496602_8356061535250846474_n.avif?stp=dst-jpg_tt6&cstp=mx960x1280&ctp=s590x590&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGcGhXE-Xw0I1iI88lWLbkuhIXuE44CmSqEhe4TjgKZKleDcFHlY61OmIn6hco1t3cdhwvUi7mz9bRTDLY4IFe3&_nc_ohc=DD8LTvzE46IQ7kNvwFv2d74&_nc_oc=AdoBvSTZdYQiux88VaieSM7X0a6STIkjdU4dpczRknPgYFwNK3-fkE6kKYfIOq4Hsxo&_nc_zt=23&_nc_ht=scontent.fcrk1-3.fna&_nc_gid=LquwGpa_FP0JCorgeYbaDw&_nc_ss=723a8&oh=00_AQXC31dsTA3RhZ7nLaF3UpvizYSkL9H8aIkhz_IWkIOU3A&oe=6B1B1C15',
-            'https://scontent.fcrk1-5.fna.fbcdn.net/v/t39.30808-6/502617176_3215110035309736_2657808741114522299_n.jpg?stp=dst-jpg_tt6&cstp=mx720x540&ctp=s720x540&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeE4wST_ij7hGbmcNI3GEOuojVBzk9mIR0CNUHOT2YhHQBAPisFiRp_UdI_Bx-Utit7XBCGiRZgu9fKJEg3k9IvZ&_nc_ohc=qTxCuHQ-4eoQ7kNvwGHUSxH&_nc_oc=Adr4nXEd5kkmpydvE1gJNEq5YmrVxA2FojFFr9y8st1vmIF_yzSTQEJZm-PXvuouRZQ&_nc_zt=23&_nc_ht=scontent.fcrk1-5.fna&_nc_gid=R8l_4-bB5Qo3xl7DaTFmdA&_nc_ss=723a8&oh=00_AQUwXfsYCBUomWvJsB4MmnTVla4POMQ6FHegqDcC8_1fBQ&oe=6B1B0F20'
+            './images/Gene.webp',
+            './images/kdot.jpg',
+            './images/Imperfect cell.jpg',
+            './images/perfecter cell.jpg',
+            './images/semi perfect cell.jpg',
+            './images/DNA.jpg',
+            './images/egg.webp',
+            './images/sperm.jpg'
         ];
 
         var firstCard = null;
@@ -287,21 +287,34 @@
         var seconds = 0;
         var timerRunning = false;
         var timerInterval;
+        var geneSound = new Audio('./Sounds/correct.mp3');
+        var kdotSound = new Audio('./Sounds/kdot.mp3');
+        var dnaSound = new Audio('./Sounds/correct.mp3');
+        var eggSound = new Audio('./Sounds/correct.mp3');
+        var spermSound = new Audio('./Sounds/correct.mp3');
+        var ImperfectcellSound = new Audio('./Sounds/correct.mp3');
+        var perfectercellSound = new Audio('./Sounds/PerfectCell.mp3');
+        var semiperfectcellSound = new Audio('./Sounds/correct.mp3');
 
-        // Start the game
+
+
+
+
+
+
         function startGame() {
             var gameBoard = document.getElementById('gameBoard');
             gameBoard.innerHTML = '';
             
-            // Create pairs of cards
+
             var cardImages = images.concat(images);
             
-            // Shuffle cards
+          
             cardImages.sort(function() {
                 return Math.random() - 0.5;
             });
             
-            // Create card elements
+  
             for (var i = 0; i < cardImages.length; i++) {
                 var card = document.createElement('div');
                 card.className = 'card';
@@ -312,7 +325,7 @@
                 gameBoard.appendChild(card);
             }
             
-            // Reset variables
+          
             firstCard = null;
             secondCard = null;
             canFlip = true;
@@ -330,7 +343,7 @@
             if (this.classList.contains('flipped')) return;
             if (this.classList.contains('matched')) return;
             
-            // Start timer on first click
+            
             if (!timerRunning) {
                 startTimer();
             }
@@ -353,6 +366,36 @@
             
             if (match) {
                 setTimeout(function() {
+                var matchedImage = firstCard.dataset.image;
+
+            if (matchedImage.includes('Gene.webp')) {
+                geneSound.currentTime = 0;
+                geneSound.play();
+
+            } else if (matchedImage.includes('kdot.jpg')) {
+                kdotSound.currentTime = 0;
+                kdotSound.play();
+
+            } else if (matchedImage.includes('DNA.jpg')) {
+                dnaSound.currentTime = 0;
+                dnaSound.play();
+            } else if (matchedImage.includes('sperm.jpg')) {
+                spermSound.currentTime = 0;
+                spermSound.play();
+            } else if (matchedImage.includes('Imperfect cell.jpg')) {
+                ImperfectcellSound.currentTime = 0;
+                ImperfectcellSound.play();
+            } else if (matchedImage.includes('perfecter cell.jpg')) {
+                perfectercellSound.currentTime = 0;
+                perfectercellSound.play();
+            } else if (matchedImage.includes('semi perfect cell.jpg')) {
+                semiperfectcellSound.currentTime = 0;
+                semiperfectcellSound.play();
+            } else if (matchedImage.includes('egg.webp')) {
+                eggSound.currentTime = 0;
+                eggSound.play();
+            }
+
                     firstCard.classList.add('matched');
                     secondCard.classList.add('matched');
                     matches++;
@@ -409,7 +452,7 @@
             startGame();
         }
 
-        // Start the game when page loads
+        
         startGame();
     </script>
 </body>
