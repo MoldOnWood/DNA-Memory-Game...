@@ -270,10 +270,10 @@
 
         var images = [
             './images/Gene.webp',
-            './images/kdot.jpg',
-            './images/Imperfect cell.jpg',
-            './images/perfecter cell.jpg',
-            './images/semi perfect cell.jpg',
+            './images/black.jpg',
+            './images/white.jpg',
+            './images/asia.jpg',
+            './images/mexico.jpg',
             './images/DNA.jpg',
             './images/egg.webp',
             './images/sperm.jpg'
@@ -288,13 +288,13 @@
         var timerRunning = false;
         var timerInterval;
         var geneSound = new Audio('./Sounds/correct.mp3');
-        var kdotSound = new Audio('./Sounds/kdot.mp3');
+        var blackSound = new Audio('./Sounds/correct.mp3');
         var dnaSound = new Audio('./Sounds/correct.mp3');
         var eggSound = new Audio('./Sounds/correct.mp3');
         var spermSound = new Audio('./Sounds/correct.mp3');
-        var ImperfectcellSound = new Audio('./Sounds/correct.mp3');
-        var perfectercellSound = new Audio('./Sounds/PerfectCell.mp3');
-        var semiperfectcellSound = new Audio('./Sounds/correct.mp3');
+        var whiteSound = new Audio('./Sounds/correct.mp3');
+        var asiaSound = new Audio('./Sounds/correct.mp3');
+        var mexicoSound = new Audio('./Sounds/correct.mp3');
 
 
 
@@ -372,9 +372,9 @@
                 geneSound.currentTime = 0;
                 geneSound.play();
 
-            } else if (matchedImage.includes('kdot.jpg')) {
-                kdotSound.currentTime = 0;
-                kdotSound.play();
+            } else if (matchedImage.includes('black.jpg')) {
+                blackSound.currentTime = 0;
+                blackSound.play();
 
             } else if (matchedImage.includes('DNA.jpg')) {
                 dnaSound.currentTime = 0;
@@ -382,15 +382,15 @@
             } else if (matchedImage.includes('sperm.jpg')) {
                 spermSound.currentTime = 0;
                 spermSound.play();
-            } else if (matchedImage.includes('Imperfect cell.jpg')) {
-                ImperfectcellSound.currentTime = 0;
-                ImperfectcellSound.play();
-            } else if (matchedImage.includes('perfecter cell.jpg')) {
-                perfectercellSound.currentTime = 0;
-                perfectercellSound.play();
-            } else if (matchedImage.includes('semi perfect cell.jpg')) {
-                semiperfectcellSound.currentTime = 0;
-                semiperfectcellSound.play();
+            } else if (matchedImage.includes('white.jpg')) {
+                whiteSound.currentTime = 0;
+                whiteSound.play();
+            } else if (matchedImage.includes('asia.jpg')) {
+                asiaSound.currentTime = 0;
+                asiaSound.play();
+            } else if (matchedImage.includes('mexico.jpg')) {
+                mexicoSound.currentTime = 0;
+                mexicoSound.play();
             } else if (matchedImage.includes('egg.webp')) {
                 eggSound.currentTime = 0;
                 eggSound.play();
